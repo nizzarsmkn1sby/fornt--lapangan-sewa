@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Temukan Venue - ArenaHub</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            DEFAULT: '#3B82F6',
+                            dark: '#2563EB',
+                            light: '#60A5FA',
+                        },
+                        secondary: {
+                            DEFAULT: '#10B981',
+                            dark: '#059669',
+                            light: '#34D399',
+                        },
+                        dark: {
+                            DEFAULT: '#0F172A',
+                            light: '#1E293B',
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-[#F8FAFC] text-slate-900 antialiased font-sans">
+    <div class="min-h-screen flex flex-col">
+        <!-- Navigation -->
+        <nav class="bg-white/90 backdrop-blur-xl border-b border-slate-100 sticky top-0 z-[100]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-24">
+                    <!-- Left Side: Logo & Nav -->
+                    <div class="flex items-center gap-12">
+                        <a href="index.html" class="flex items-center gap-3">
+                            <img src="img/logo.png" alt="ArenaHub" class="w-12 h-12 object-contain">
+                            <span
+                                class="text-2xl font-black tracking-tighter text-slate-900 uppercase italic">Arena<span
+                                    class="text-primary">Hub</span></span>
+                        </a>
+
+                        <div class="hidden lg:flex items-center gap-8">
+                            <a href="courts.html"
+                                class="text-sm font-black uppercase italic tracking-widest text-primary transition">Tempat</a>
+                            <a href="#"
+                                class="text-sm font-black uppercase italic tracking-widest text-slate-600 hover:text-primary transition">Komunitas</a>
+                            <a href="admin/dashboard.html"
+                                class="text-sm font-black uppercase italic tracking-widest text-slate-600 hover:text-primary transition">Dashboard</a>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Auth -->
+                    <div class="flex items-center gap-4">
+                        <a href="#"
+                            class="text-sm font-black uppercase italic tracking-widest text-slate-600 hover:text-primary transition px-6 py-3">Masuk</a>
+                        <a href="#"
+                            class="bg-primary text-white font-black px-8 py-3 rounded-2xl hover:bg-primary-dark transition shadow-lg shadow-primary/20 italic text-sm uppercase">Daftar</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-grow">
+            <!-- Promo Banner -->
+            <section class="bg-gradient-to-r from-primary via-blue-600 to-purple-600 py-4">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-white/20 backdrop-blur-sm p-3 rounded-2xl">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-white font-black text-lg">🎉 Promo Spesial Januari!</p>
+                                <p class="text-white/90 text-sm font-bold">Diskon hingga 30% untuk booking 3 jam atau
+                                    lebih</p>
+                            </div>
+                        </div>
+                        <a href="#"
+                            class="flex items-center gap-2 bg-white text-primary px-6 py-3 rounded-2xl font-black text-sm hover:bg-slate-100 transition shadow-xl hover:scale-105">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                </path>
+                            </svg>
+                            <span class="hidden sm:inline">Lihat Promo</span>
+                            <span class="sm:hidden">Promo</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Section -->
+            <section class="bg-white py-8 border-b border-slate-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-3xl mx-auto">
+                        <div
+                            class="bg-slate-50 p-2 rounded-3xl border-2 border-slate-200 flex items-center focus-within:border-primary transition">
+                            <div class="flex-grow flex items-center px-6 gap-4">
+                                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                                <input type="text" id="searchInput"
+                                    placeholder="Cari venue (Futsal, Badminton, Basket...)"
+                                    class="w-full border-none focus:ring-0 bg-transparent text-slate-900 font-bold placeholder:text-slate-400 py-3">
+                            </div>
+                            <button onclick="filterVenues()" class="btn-primary text-sm">
+                                Cari
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Content -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-col lg:flex-row gap-8">
+
+                    <!-- Sidebar Filter -->
+                    <aside class="w-full lg:w-64 flex-shrink-0">
+                        <div class="bg-white p-6 rounded-3xl border-2 border-slate-100 shadow-sm sticky top-32">
+                            <div class="flex items-center gap-2 mb-6">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z">
+                                    </path>
+                                </svg>
+                                <h3 class="text-sm font-black text-slate-900 uppercase tracking-wide">FILTER</h3>
+                            </div>
+
+                            <div class="space-y-6">
+                                <!-- Sport Filter -->
+                                <div>
+                                    <p class="text-xs font-black text-slate-400 uppercase tracking-wider mb-3">Jenis
+                                        Olahraga</p>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center gap-2 cursor-pointer group">
+                                            <input type="checkbox" value="Badminton"
+                                                class="sport-filter w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-bold group-hover:text-primary transition">Badminton</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 cursor-pointer group">
+                                            <input type="checkbox" value="Futsal"
+                                                class="sport-filter w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-bold group-hover:text-primary transition">Futsal</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 cursor-pointer group">
+                                            <input type="checkbox" value="Basket"
+                                                class="sport-filter w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-bold group-hover:text-primary transition">Basket</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 cursor-pointer group">
+                                            <input type="checkbox" value="Tennis"
+                                                class="sport-filter w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-bold group-hover:text-primary transition">Tennis</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Type Filter -->
+                                <div class="pt-4 border-t border-slate-100">
+                                    <p class="text-xs font-black text-slate-400 uppercase tracking-wider mb-3">Tipe
+                                        Lapangan</p>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center gap-2 cursor-pointer group">
+                                            <input type="checkbox" value="Premium"
+                                                class="type-filter w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-bold group-hover:text-primary transition">Premium</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 cursor-pointer group">
+                                            <input type="checkbox" value="Standard"
+                                                class="type-filter w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-bold group-hover:text-primary transition">Standard</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 cursor-pointer group">
+                                            <input type="checkbox" value="VIP"
+                                                class="type-filter w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-bold group-hover:text-primary transition">VIP</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Reset Button -->
+                                <button onclick="resetFilters()"
+                                    class="w-full mt-4 btn-secondary text-sm py-3 justify-center">
+                                    🔄 Reset Filter
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Venue Grid -->
+                    <div class="flex-grow">
+                        <!-- Header -->
+                        <div class="flex items-center justify-between mb-8">
+                            <h2 class="text-3xl font-black text-slate-900">
+                                <span id="venueCount">3</span> Venue <span class="text-primary">Tersedia</span>
+                            </h2>
+
+                            <div class="flex items-center gap-3">
+                                <span class="text-sm font-bold text-slate-400">Urutkan:</span>
+                                <select id="sortSelect" onchange="sortVenues()"
+                                    class="bg-white border-2 border-slate-200 rounded-xl px-4 py-2 text-slate-900 font-black focus:ring-2 focus:ring-primary cursor-pointer text-sm">
+                                    <option value="popular">Terpopuler</option>
+                                    <option value="price-low">Harga Terendah</option>
+                                    <option value="price-high">Harga Tertinggi</option>
+                                    <option value="name">Nama A-Z</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Venue Cards Grid -->
+                        <div id="venueGrid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                            <!-- Card 1 -->
+                            <div class="venue-card group bg-white rounded-3xl border-2 border-slate-100 overflow-hidden hover:shadow-2xl hover:border-primary/30 transition-all duration-500"
+                                data-sport="Badminton" data-type="Premium" data-price="150000"
+                                data-name="Sudirman Badminton Center">
+
+                                <div class="relative h-56 overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=800&auto=format&fit=crop"
+                                        alt="Sudirman Badminton"
+                                        class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                    <div class="absolute top-4 left-4">
+                                        <span
+                                            class="bg-white/95 backdrop-blur px-3 py-1.5 rounded-full text-xs font-black uppercase text-primary border border-primary/20 shadow-lg">Badminton</span>
+                                    </div>
+                                    <div class="absolute bottom-0 right-0">
+                                        <div
+                                            class="bg-gradient-to-br from-primary to-blue-700 p-4 rounded-tl-3xl shadow-2xl text-center min-w-[120px]">
+                                            <p class="text-xs text-white/80 font-black uppercase mb-0.5">Mulai Dari</p>
+                                            <p class="text-2xl font-black text-white leading-none">150k<span
+                                                    class="text-xs text-white/70">/jam</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-6">
+                                    <div class="flex flex-wrap gap-1.5 mb-3">
+                                        <div
+                                            class="bg-slate-50 text-slate-500 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1 border border-slate-100">
+                                            <div class="w-1 h-1 bg-primary rounded-full"></div> AC
+                                        </div>
+                                        <div
+                                            class="bg-slate-50 text-slate-500 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1 border border-slate-100">
+                                            <div class="w-1 h-1 bg-primary rounded-full"></div> LED Lighting
+                                        </div>
+                                        <div
+                                            class="bg-slate-50 text-slate-500 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1 border border-slate-100">
+                                            <div class="w-1 h-1 bg-primary rounded-full"></div> Vinyl Floor
+                                        </div>
+                                    </div>
+                                    <h3
+                                        class="text-xl font-black text-slate-900 group-hover:text-primary transition duration-300 mb-2 line-clamp-1">
+                                        Sudirman Badminton Center</h3>
+                                    <p class="text-slate-400 font-bold text-xs mb-6 flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                            </path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                        Kota Surabaya
+                                    </p>
+                                    <a href="#" class="btn-primary w-full text-sm">
+                                        Pesan Sekarang
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="venue-card group bg-white rounded-3xl border-2 border-slate-100 overflow-hidden hover:shadow-2xl hover:border-primary/30 transition-all duration-500"
+                                data-sport="Futsal" data-type="Standard" data-price="200000"
+                                data-name="Camp Nou Futsal">
+
+                                <div class="relative h-56 overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&auto=format&fit=crop"
+                                        alt="Camp Nou Futsal"
+                                        class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                    <div class="absolute top-4 left-4">
+                                        <span
+                                            class="bg-white/95 backdrop-blur px-3 py-1.5 rounded-full text-xs font-black uppercase text-primary border border-primary/20 shadow-lg">Futsal</span>
+                                    </div>
+                                    <div class="absolute bottom-0 right-0">
+                                        <div
+                                            class="bg-gradient-to-br from-primary to-blue-700 p-4 rounded-tl-3xl shadow-2xl text-center min-w-[120px]">
+                                            <p class="text-xs text-white/80 font-black uppercase mb-0.5">Mulai Dari</p>
+                                            <p class="text-2xl font-black text-white leading-none">200k<span
+                                                    class="text-xs text-white/70">/jam</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-6">
+                                    <div class="flex flex-wrap gap-1.5 mb-3">
+                                        <div
+                                            class="bg-slate-50 text-slate-500 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1 border border-slate-100">
+                                            <div class="w-1 h-1 bg-primary rounded-full"></div> Kantin
+                                        </div>
+                                        <div
+                                            class="bg-slate-50 text-slate-500 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1 border border-slate-100">
+                                            <div class="w-1 h-1 bg-primary rounded-full"></div> Shower
+                                        </div>
+                                        <div
+                                            class="bg-slate-50 text-slate-500 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1 border border-slate-100">
+                                            <div class="w-1 h-1 bg-primary rounded-full"></div> Rumput Sintetis
+                                        </div>
+                                    </div>
+                                    <h3
+                                        class="text-xl font-black text-slate-900 group-hover:text-primary transition duration-300 mb-2 line-clamp-1">
+                                        Camp Nou Futsal</h3>
+                                    <p class="text-slate-400 font-bold text-xs mb-6 flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                            </path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                        Kota Surabaya
+                                    </p>
+                                    <a href="#" class="btn-primary w-full text-sm">
+                                        Pesan Sekarang
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="venue-card group bg-white rounded-3xl border-2 border-slate-100 overflow-hidden hover:shadow-2xl hover:border-primary/30 transition-all duration-500"
+                                data-sport="Basket" data-type="VIP" data-price="350000" data-name="DDB Arena Surabaya">
+
+                                <div class="relative h-56 overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&auto=format&fit=crop"
+                                        alt="DDB Arena"
+                                        class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                    <div class="absolute top-4 left-4">
+                                        <span
+                                            class="bg-white/95 backdrop-blur px-3 py-1.5 rounded-full text-xs font-black uppercase text-primary border border-primary/20 shadow-lg">Basket</span>
+                                    </div>
+                                    <div class="absolute bottom-0 right-0">
+                                        <div
+                                            class="bg-gradient-to-br from-primary to-blue-700 p-4 rounded-tl-3xl shadow-2xl text-center min-w-[120px]">
+                                            <p class="text-xs text-white/80 font-black uppercase mb-0.5">Mulai Dari</p>
+                                            <p class="text-2xl font-black text-white leading-none">350k<span
+                                                    class="text-xs text-white/70">/jam</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-6">
+                                    <div class="flex flex-wrap gap-1.5 mb-3">
+                                        <div
+                                            class="bg-slate-50 text-slate-500 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1 border border-slate-100">
+                                            <div class="w-1 h-1 bg-primary rounded-full"></div> Professional Board
+                                        </div>
+                                        <div
+                                            class="bg-slate-50 text-slate-500 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1 border border-slate-100">
+                                            <div class="w-1 h-1 bg-primary rounded-full"></div> Locker
+                                        </div>
+                                        <div
+                                            class="bg-slate-50 text-slate-500 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1 border border-slate-100">
+                                            <div class="w-1 h-1 bg-primary rounded-full"></div> Tribune
+                                        </div>
+                                    </div>
+                                    <h3
+                                        class="text-xl font-black text-slate-900 group-hover:text-primary transition duration-300 mb-2 line-clamp-1">
+                                        DDB Arena Surabaya</h3>
+                                    <p class="text-slate-400 font-bold text-xs mb-6 flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                            </path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                        Kota Surabaya
+                                    </p>
+                                    <a href="#" class="btn-primary w-full text-sm">
+                                        Pesan Sekarang
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="emptyState" class="hidden text-center py-20">
+                            <svg class="w-24 h-24 text-slate-200 mx-auto mb-6" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                                </path>
+                            </svg>
+                            <h3 class="text-2xl font-black text-slate-900 mb-2">Tidak ada venue ditemukan</h3>
+                            <p class="text-slate-500 font-bold mb-6">Coba ubah filter atau kata kunci pencarian Anda</p>
+                            <button onclick="resetFilters()" class="btn-primary justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                                    </path>
+                                </svg>
+                                Reset Filter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-[#0F172A] text-white pt-20 pb-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                    <!-- Brand Section -->
+                    <div class="lg:col-span-1">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div
+                                class="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-white shadow-xl shadow-primary/30">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                                </svg>
+                            </div>
+                            <span class="text-3xl font-black tracking-tighter uppercase italic">Arena<span
+                                    class="text-primary">Hub</span></span>
+                        </div>
+                        <p class="text-slate-400 text-base font-bold leading-relaxed mb-6">
+                            Platform booking lapangan olahraga terpercaya di Indonesia. Temukan venue terbaik dan bangun
+                            komunitas olahraga Anda.
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <a href="#"
+                                class="w-10 h-10 bg-white/5 hover:bg-primary rounded-xl flex items-center justify-center transition group">
+                                <svg class="w-5 h-5 text-slate-400 group-hover:text-white transition"
+                                    fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                </svg>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 bg-white/5 hover:bg-primary rounded-xl flex items-center justify-center transition group">
+                                <svg class="w-5 h-5 text-slate-400 group-hover:text-white transition"
+                                    fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z" />
+                                    <path
+                                        d="M12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 bg-white/5 hover:bg-primary rounded-xl flex items-center justify-center transition group">
+                                <svg class="w-5 h-5 text-slate-400 group-hover:text-white transition"
+                                    fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        function filterVenues() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const sportFilters = Array.from(document.querySelectorAll('.sport-filter:checked')).map(cb => cb.value);
+            const typeFilters = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
+
+            const venues = document.querySelectorAll('.venue-card');
+            let visibleCount = 0;
+
+            venues.forEach(venue => {
+                const venueName = venue.dataset.name.toLowerCase();
+                const venueSport = venue.dataset.sport;
+                const venueType = venue.dataset.type;
+
+                const matchesSearch = venueName.includes(searchTerm) || venueSport.toLowerCase().includes(searchTerm);
+                const matchesSport = sportFilters.length === 0 || sportFilters.includes(venueSport);
+                const matchesType = typeFilters.length === 0 || typeFilters.includes(venueType);
+
+                if (matchesSearch && matchesSport && matchesType) {
+                    venue.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    venue.style.display = 'none';
+                }
+            });
+
+            document.getElementById('venueCount').textContent = visibleCount;
+            document.getElementById('emptyState').classList.toggle('hidden', visibleCount > 0);
+            document.getElementById('venueGrid').classList.toggle('hidden', visibleCount === 0);
+        }
+
+        function sortVenues() {
+            const sortBy = document.getElementById('sortSelect').value;
+            const grid = document.getElementById('venueGrid');
+            const venues = Array.from(document.querySelectorAll('.venue-card'));
+
+            venues.sort((a, b) => {
+                switch (sortBy) {
+                    case 'price-low':
+                        return parseInt(a.dataset.price) - parseInt(b.dataset.price);
+                    case 'price-high':
+                        return parseInt(b.dataset.price) - parseInt(a.dataset.price);
+                    case 'name':
+                        return a.dataset.name.localeCompare(b.dataset.name);
+                    default:
+                        return 0;
+                }
+            });
+
+            venues.forEach(venue => grid.appendChild(venue));
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.sport-filter, .type-filter').forEach(cb => cb.checked = false);
+            document.getElementById('sortSelect').value = 'popular';
+            filterVenues();
+        }
+
+        // Auto-filter on checkbox change
+        document.querySelectorAll('.sport-filter, .type-filter').forEach(checkbox => {
+            checkbox.addEventListener('change', filterVenues);
+        });
+
+        // Search on Enter
+        document.getElementById('searchInput').addEventListener('keyup', function (e) {
+            if (e.key === 'Enter') {
+                filterVenues();
+            }
+        });
+    </script>
+</body>
+
+</html>

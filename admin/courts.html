@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kelola Lapangan - ArenaHub Admin</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            DEFAULT: '#3B82F6',
+                            dark: '#2563EB',
+                            light: '#60A5FA',
+                        },
+                        dark: {
+                            DEFAULT: '#0F172A',
+                            light: '#1E293B',
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="bg-[#F1F5F9] font-sans antialiased text-slate-900">
+    <div class="min-h-screen flex">
+        <!-- Sidebar -->
+        <aside class="w-72 bg-dark text-white hidden lg:flex flex-col sticky top-0 h-screen">
+            <div class="p-8 border-b border-white/5 flex items-center gap-4">
+                <img src="../img/logo.png" alt="Logo" class="w-10 h-10 brightness-0 invert">
+                <span class="text-xl font-black tracking-tighter uppercase italic">Arena<span
+                        class="text-primary">Hub</span> <span
+                        class="text-[10px] bg-primary text-white px-2 py-0.5 rounded-lg not-italic tracking-normal ml-1">Admin</span></span>
+            </div>
+
+            <nav class="flex-grow p-6 space-y-2 overflow-y-auto">
+                <div class="px-4 mb-4">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-500 italic">Menu Utama</p>
+                </div>
+
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 p-4 rounded-2xl transition text-slate-400 hover:bg-white/5 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                        </path>
+                    </svg>
+                    <span class="font-black uppercase tracking-widest text-[11px] italic">Dashboard</span>
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 p-4 rounded-2xl transition text-slate-400 hover:bg-white/5 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                        </path>
+                    </svg>
+                    <span class="font-black uppercase tracking-widest text-[11px] italic">Manajemen Booking</span>
+                </a>
+
+                <a href="courts.html"
+                    class="flex items-center gap-3 p-4 rounded-2xl transition bg-primary text-white shadow-xl shadow-primary/20">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z">
+                        </path>
+                    </svg>
+                    <span class="font-black uppercase tracking-widest text-[11px] italic">Kelola Lapangan</span>
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 p-4 rounded-2xl transition text-slate-400 hover:bg-white/5 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                        </path>
+                    </svg>
+                    <span class="font-black uppercase tracking-widest text-[11px] italic">Laporan Keuangan</span>
+                </a>
+            </nav>
+
+            <div class="p-8 border-t border-white/5">
+                <a href="../index.html"
+                    class="flex items-center gap-3 p-4 text-slate-400 hover:text-white transition group">
+                    <svg class="w-5 h-5 group-hover:-translate-y-1 transition duration-300" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                        </path>
+                    </svg>
+                    <span class="font-black uppercase tracking-widest text-[10px]">Portal Pengguna</span>
+                </a>
+                <a href="../index.html"
+                    class="flex items-center gap-3 p-4 text-red-400 hover:text-red-300 transition w-full group">
+                    <svg class="w-5 h-5 group-hover:scale-125 transition duration-300" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                        </path>
+                    </svg>
+                    <span class="font-black uppercase tracking-widest text-[10px]">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-grow flex flex-col min-h-screen relative overflow-x-hidden">
+            <!-- Header (Admin Style) -->
+            <header
+                class="bg-white/80 backdrop-blur-md border-b border-slate-200 p-8 flex justify-between items-center sticky top-0 z-40">
+                <div class="lg:hidden flex items-center gap-4">
+                    <span class="text-xl font-black uppercase italic tracking-tighter">Arena<span
+                            class="text-primary">Hub</span></span>
+                </div>
+
+                <h2 class="hidden lg:block text-2xl font-black text-slate-900 uppercase italic tracking-tighter">Panel
+                    <span class="text-primary">Kontrol</span></h2>
+
+                <div class="flex items-center gap-4">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs font-black text-slate-900 uppercase tracking-widest leading-none">Admin
+                            ArenaHub</p>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest italic mt-1">Super
+                            Admin</p>
+                    </div>
+                    <div
+                        class="h-12 w-12 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-400 border border-slate-200">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-8 lg:p-12 flex-grow">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h1 class="text-3xl font-black text-dark">Kelola Lapangan</h1>
+                        <p class="text-gray-500">Tambah, ubah, atau hapus data lapangan.</p>
+                    </div>
+                    <a href="#"
+                        class="bg-primary text-white px-6 py-3 rounded-xl font-bold hover:bg-opacity-90 transition flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4">
+                            </path>
+                        </svg>
+                        Tambah Lapangan
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 ">
+                    <!-- Court Card 1 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group text-black ">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=800&auto=format&fit=crop"
+                                alt="Sudirman Court"
+                                class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <span
+                                    class="bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-xs font-black uppercase text-primary border border-primary/20">Badminton</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-dark">Sudirman Court</h3>
+                                    <p class="text-xs text-gray-400">08:00 - 22:00</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-primary font-black text-lg">Rp150.000</span>
+                                    <p class="text-[10px] text-gray-400 uppercase font-bold">Per Jam</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <a href="#"
+                                    class="flex-grow bg-gray-50 text-dark font-bold py-2 rounded-xl text-center hover:bg-gray-100 transition border border-gray-100">Edit</a>
+                                <button
+                                    class="bg-orange-50 text-orange-600 font-bold px-4 py-2 rounded-xl hover:bg-orange-100 transition">Block</button>
+                                <button
+                                    class="bg-red-50 text-red-600 font-bold px-4 py-2 rounded-xl hover:bg-red-100 transition">Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Court Card 2 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group text-black ">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&auto=format&fit=crop"
+                                alt="Camp Nou"
+                                class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <span
+                                    class="bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-xs font-black uppercase text-primary border border-primary/20">Futsal</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-dark">Camp Nou Futsal</h3>
+                                    <p class="text-xs text-gray-400">07:00 - 23:00</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-primary font-black text-lg">Rp200.000</span>
+                                    <p class="text-[10px] text-gray-400 uppercase font-bold">Per Jam</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <a href="#"
+                                    class="flex-grow bg-gray-50 text-dark font-bold py-2 rounded-xl text-center hover:bg-gray-100 transition border border-gray-100">Edit</a>
+                                <button
+                                    class="bg-orange-50 text-orange-600 font-bold px-4 py-2 rounded-xl hover:bg-orange-100 transition">Block</button>
+                                <button
+                                    class="bg-red-50 text-red-600 font-bold px-4 py-2 rounded-xl hover:bg-red-100 transition">Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Court Card 3 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group text-black ">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&auto=format&fit=crop"
+                                alt="DDB Arena"
+                                class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute top-4 right-4">
+                                <span
+                                    class="bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-xs font-black uppercase text-primary border border-primary/20">Basket</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-dark">DDB Arena</h3>
+                                    <p class="text-xs text-gray-400">08:00 - 22:00</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-primary font-black text-lg">Rp350.000</span>
+                                    <p class="text-[10px] text-gray-400 uppercase font-bold">Per Jam</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <a href="#"
+                                    class="flex-grow bg-gray-50 text-dark font-bold py-2 rounded-xl text-center hover:bg-gray-100 transition border border-gray-100">Edit</a>
+                                <button
+                                    class="bg-orange-50 text-orange-600 font-bold px-4 py-2 rounded-xl hover:bg-orange-100 transition">Block</button>
+                                <button
+                                    class="bg-red-50 text-red-600 font-bold px-4 py-2 rounded-xl hover:bg-red-100 transition">Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
